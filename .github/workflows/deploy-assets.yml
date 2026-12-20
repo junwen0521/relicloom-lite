@@ -1,0 +1,55 @@
+name: Decode assets, set topics and enable GitHub Pages
+
+# og-cover.png is committed as base64 text (_deploy_b64/og-cover.png.b64) because
+# the publishing connector only writes text. This workflow decodes it back to
+# og-cover.png, sets the 10 SEO repository topics and enables GitHub Pages
+# (branch main, root) if it is not enabled yet.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode og-cover.png
+        run: |
+          base64 -d _deploy_b64/og-cover.png.b64 > og-cover.png
+          ls -la og-cover.png
+      - name: Commit decoded asset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add og-cover.png
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Decode og-cover.png from base64"
+          git push
+      - name: Set repository topics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+        run: |
+          gh api -X PUT "repos/${GITHUB_REPOSITORY}/topics" \
+            -H "Accept: application/vnd.github+json" \
+            -f 'names[]=pixel-art' -f 'names[]=game-icons' -f 'names[]=sprite-sheet' \
+            -f 'names[]=unity' -f 'names[]=gamedev' -f 'names[]=indiedev' \
+            -f 'names[]=procedural-generation' -f 'names[]=rpg-icons' \
+            -f 'names[]=html5-canvas' -f 'names[]=2d-game-art'
+      - name: Enable GitHub Pages (main / root)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+        run: |
+          if gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then
+            echo "Pages already enabled"
+            gh api "repos/${GITHUB_REPOSITORY}/pages"
+          else
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/pages" \
+              -f "source[branch]=main" -f "source[path]=/"
+          fi

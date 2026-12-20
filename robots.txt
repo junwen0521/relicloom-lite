@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://junwen0521.github.io/relicloom-lite/sitemap.xml

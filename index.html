@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Pixel Art Game Icon Generator — RelicLoom Lite | RPG Item Icons &amp; Sprite Maker Online</title>
+<meta name="description" content="Free procedural pixel art game icon generator that runs in your browser. Create RPG item icons — sword, potion, shield, ring, gem and scroll — with 6 free palette presets, palette tint, Common / Uncommon / Rare rarity frames and deterministic seeds, preview at 1x–8x and export free 32×32 and 64×64 transparent PNG icons. RelicLoom Full Version adds all 16 archetypes, 24 presets, Epic &amp; Legendary frames, 128×128 HD export, batch sprite sheet atlases with JSON and a Unity Editor tool.">
+<meta name="keywords" content="free game icon generator, pixel art icon generator, RPG icons, item icons, sprite generator, sprite sheet, game icons, unity icons, procedural generation, 2d game art, potion icon, sword icon">
+<meta name="author" content="Zhang Jun Wen">
+<meta name="copyright" content="Copyright (c) 2026 Zhang Jun Wen">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14161d">
+<link rel="canonical" href="https://junwen0521.github.io/relicloom-lite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RelicLoom Lite">
+<meta property="og:title" content="RelicLoom Lite — Free Pixel Art Game Icon Generator &amp; RPG Item Icon Maker Online">
+<meta property="og:description" content="Free browser procedural pixel art game icon generator: 6 icon archetypes, 6 palette presets, palette tint, rarity frames, deterministic seeds, 1x–8x crisp preview and free 32×32 / 64×64 transparent PNG export. Full Version adds 16 archetypes, 24 presets, 128×128 HD, batch sprite sheet atlases + JSON and a Unity tool.">
+<meta property="og:image" content="https://junwen0521.github.io/relicloom-lite/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RelicLoom — procedural pixel art game icons and item sprite sheets">
+<meta property="og:url" content="https://junwen0521.github.io/relicloom-lite/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RelicLoom Lite — Free Pixel Art Game Icon Generator &amp; RPG Item Icon Maker Online">
+<meta name="twitter:description" content="Free procedural pixel art RPG item icon generator: swords, potions, shields, rings, gems and scrolls. Rarity frames, seeds, palette tint, free 32×32 and 64×64 transparent PNG export.">
+<meta name="twitter:image" content="https://junwen0521.github.io/relicloom-lite/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23d99a12%22/><path d=%22M16 4l3 8 8 3-8 3-3 8-3-8-8-3 8-3z%22 fill=%22%23fff3c4%22/></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RelicLoom Lite",
+  "alternateName": "RelicLoom Lite (Free Browser Edition)",
+  "url": "https://junwen0521.github.io/relicloom-lite/",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Game icon and sprite generator",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and HTML5 canvas",
+  "description": "Free procedural 2D pixel art game icon generator with 6 icon archetypes, 6 palette presets, palette tint, Common / Uncommon / Rare rarity frames, deterministic seeds, 1x–8x crisp preview and free 32×32 and 64×64 transparent PNG export.",
+  "image": "https://junwen0521.github.io/relicloom-lite/og-cover.png",
+  "featureList": ["Procedural pixel art game icons", "6 icon archetypes: Sword, Potion, Shield, Ring, Gem, Scroll", "6 palette presets and palette tint", "Common, Uncommon and Rare rarity frames", "Deterministic seed and randomize", "32×32 and 64×64 transparent PNG export", "Works offline"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Zhang Jun Wen" }
+}
+</script>
+<link rel="stylesheet" href="lite.css">
+<!-- RelicLoom Lite — offline, fully self-contained. Copyright (c) 2026 Zhang Jun Wen -->
+</head>
+<body>
+<div class="promo-banner" id="promoBanner">
+  <span class="promo-text"><strong>RelicLoom Lite</strong> · Free Browser Edition — 6 icon archetypes, 6 palette presets, rarity frames, seeds &amp; free 32×32 / 64×64 transparent PNG export.</span>
+  <a class="cta" id="bannerCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+</div>
+
+<header class="top">
+  <div class="logo" aria-hidden="true">R</div>
+  <div>
+    <h1>RelicLoom <span class="lite-tag">Lite</span></h1>
+    <p class="sub">Free Procedural Pixel Art Game Icon &amp; RPG Item Icon Generator · 100% offline · deterministic seeds</p>
+  </div>
+  <div class="spacer"></div>
+  <span class="badge">6 free archetypes</span><span class="badge">6 free presets</span><span class="badge">32 &amp; 64 px PNG</span>
+</header>
+
+<main class="app">
+  <section class="panel" id="leftPanel" aria-label="Icon type and palette">
+    <h2>Icon archetype <span class="count" id="archCount"></span></h2>
+    <div class="archGrid" id="archGrid"></div>
+
+    <h2>Palette preset <span class="count">6 free / 24</span></h2>
+    <div class="presets" id="presetButtons"></div>
+
+    <h2>Palette tint <span class="count" id="tintLabel">0°</span></h2>
+    <div class="tintRow">
+      <input type="range" id="tint" min="-180" max="180" step="1" value="0" aria-label="Palette tint hue shift">
+      <button id="btnTintReset" title="Reset tint">Reset</button>
+    </div>
+
+    <h2>Icon size (export resolution)</h2>
+    <div class="seg" id="sizeSeg">
+      <button data-size="32" class="active">32×32</button>
+      <button data-size="64">64×64</button>
+      <button data-size="128" class="locked" data-lock="hd">128×128 HD <span class="lock">🔒 PRO</span></button>
+    </div>
+    <label class="chk"><input type="checkbox" id="shadowChk" checked> Drop shadow</label>
+
+    <h2>Batch sprite sheet <span class="lock">🔒 PRO</span></h2>
+    <div class="seg" id="gridSeg">
+      <button data-grid="4" class="locked" data-lock="batch">4×4 · 16</button>
+      <button data-grid="6" class="locked" data-lock="batch">6×6 · 36</button>
+      <button data-grid="8" class="locked" data-lock="batch">8×8 · 64</button>
+    </div>
+  </section>
+
+  <section class="stage" aria-label="Preview">
+    <div class="panel toolbar">
+      <div class="seg" id="bgSeg">
+        <button data-bg="checker" class="active">Transparent</button>
+        <button data-bg="dark">Dark</button>
+        <button data-bg="light">Light</button>
+        <button data-bg="slot">Inventory Slot</button>
+      </div>
+      <span class="hint">Preview zoom</span>
+      <div class="seg" id="zoomSeg">
+        <button data-zoom="1">1x</button>
+        <button data-zoom="2">2x</button>
+        <button data-zoom="4" class="active">4x</button>
+        <button data-zoom="8">8x</button>
+      </div>
+      <div class="grow"></div>
+      <span class="hint" id="previewInfo"></span>
+    </div>
+    <div class="canvasWrap bg-checker" id="canvasWrap">
+      <canvas id="view" aria-label="Icon preview"></canvas>
+    </div>
+    <div class="status" id="status" role="status"></div>
+
+    <div class="panel seo">
+      <h2>Free pixel art game icon generator for indie games</h2>
+      <p>RelicLoom Lite procedurally draws crisp <strong>pixel art game icons</strong> and <strong>RPG item icons</strong> right in your browser. Pick a sword, potion, shield, ring, gem or scroll, change the deterministic seed to discover new silhouettes, hilts, corks, facets and ornaments, choose a palette preset or shift the palette tint, add a Common, Uncommon or Rare rarity frame, and export a transparent PNG at 32×32 or 64×64. No install, no account, no uploads — it works offline from a downloaded <code>index.html</code> too. Every icon you generate is yours to use in commercial and non-commercial games.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="rightPanel" aria-label="Seed, rarity and export">
+    <h2>Current icon</h2>
+    <div class="kv" id="iconKv"></div>
+
+    <label for="seedInput">Seed (deterministic)</label>
+    <div class="row">
+      <input type="number" id="seedInput" min="0" step="1" value="4242">
+      <button id="btnRandom" style="flex:0 0 auto">🎲 Randomize</button>
+    </div>
+
+    <label>Rarity frame</label>
+    <div class="rarityRow" id="rarityRow"></div>
+
+    <h2 style="margin-top:16px">Export</h2>
+    <div class="exportList">
+      <button id="btnExport32" class="primary">⬇ 32×32 Transparent PNG (free)</button>
+      <button id="btnExport64" class="primary">⬇ 64×64 Transparent PNG (free)</button>
+      <button id="btnExport128" class="locked" data-lock="hd">128×128 HD PNG <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportSheet" class="locked" data-lock="batch">Batch Sprite Sheet Atlas PNG + JSON (16 / 36 / 64) <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportRecipe" class="locked" data-lock="recipe">Export Preset (.iconloom.json) <span class="lock">🔒 PRO</span></button>
+      <button id="btnUnity" class="locked" data-lock="unity">Unity 2022.3 LTS+ Editor Window <span class="lock">🔒 PRO</span></button>
+    </div>
+
+    <div class="upgrade" id="upgradeBox">
+      <h3>RelicLoom Full Version</h3>
+      <ul>
+        <li>All <strong>16 archetypes</strong> &amp; <strong>24 presets</strong></li>
+        <li>All <strong>5 rarity tiers</strong> (Epic &amp; Legendary ornate frames)</li>
+        <li><strong>128×128 HD</strong> export</li>
+        <li><strong>16 / 36 / 64</strong> batch sprite sheet atlas PNG + JSON metadata</li>
+        <li><strong>.iconloom.json</strong> deterministic preset export</li>
+        <li><strong>Unity 2022.3 LTS+</strong> Editor Window, pixel-identical C# engine &amp; automatic Multiple-Sprite slicer</li>
+      </ul>
+      <a class="cta block" id="upgradeCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+      <p class="small">Also on the Unity Asset Store ($8.99).</p>
+    </div>
+  </section>
+</main>
+
+<section class="compare panel" aria-label="Lite vs Full comparison">
+  <h2>RelicLoom Lite vs Full Version</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Lite (free)</th><th>Full Version ($5.99)</th></tr></thead>
+    <tbody>
+      <tr><td>Icon archetypes</td><td>6 (Sword, Potion, Shield, Ring, Gem, Scroll)</td><td>All 16 (+ Axe, Bow, Staff, Helm, Amulet, Coin, Chest, Key, HeartOrb, EnergyCell)</td></tr>
+      <tr><td>Palette presets</td><td>6 curated</td><td>All 24 built-in presets</td></tr>
+      <tr><td>Palette tint, seed &amp; randomize</td><td>✔</td><td>✔</td></tr>
+      <tr><td>Rarity frames</td><td>None, Common, Uncommon, Rare</td><td>All 5 tiers incl. Epic &amp; Legendary</td></tr>
+      <tr><td>Single icon PNG export</td><td>32×32 &amp; 64×64 transparent</td><td>16 – 64 px + 128×128 HD</td></tr>
+      <tr><td>Batch sprite sheet atlas PNG + JSON</td><td><span class="lock">🔒 PRO</span></td><td>16 / 36 / 64 icons</td></tr>
+      <tr><td>.iconloom.json preset export</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>Unity 2022.3 LTS+ Editor Window &amp; sprite slicer</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+    </tbody>
+  </table>
+  <p class="center"><a class="cta" id="compareCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a></p>
+</section>
+
+<footer>
+  <nav class="foot-links">More free tools:
+    <a href="https://junwen0521.github.io/sliceloom-ui-lite/">SliceLoom UI Lite</a> ·
+    <a href="https://junwen0521.github.io/loompbr-lite/">LoomPBR Lite</a> ·
+    <a href="https://junwen0521.github.io/realmgrid-2d-lite/">RealmGrid 2D Lite</a> ·
+    <a href="https://wuyoung.gumroad.com/">Wuyoung Gumroad Store</a>
+  </nav>
+  <div>Icons you generate are 100% yours, royalty-free · Works fully offline from file:// or https:// · Copyright (c) 2026 Zhang Jun Wen</div>
+</footer>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <h3 id="modalTitle">🔒 Full Version feature</h3>
+    <p id="modalText"></p>
+    <ul class="modal-list">
+      <li>16 archetypes &amp; 24 presets</li>
+      <li>Epic &amp; Legendary rarity frames</li>
+      <li>128×128 HD export</li>
+      <li>16 / 36 / 64 batch sprite sheet atlas PNG + JSON</li>
+      <li>.iconloom.json preset export</li>
+      <li>Unity 2022.3 LTS+ Editor Window &amp; Multiple-Sprite slicer</li>
+    </ul>
+    <a class="cta block" id="modalCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="lite.js"></script>
+</body>
+</html>
