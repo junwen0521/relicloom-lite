@@ -19,7 +19,7 @@
     hd: '128×128 HD export is part of RelicLoom Full Version. Lite exports free 32×32 and 64×64 transparent PNG icons.',
     batch: 'Batch sprite sheet atlas PNG + JSON metadata export (16 / 36 / 64 icons) is part of RelicLoom Full Version.',
     recipe: 'Exporting deterministic .iconloom.json presets is part of RelicLoom Full Version.',
-    unity: 'The Unity 2022.3 LTS+ Editor Window with the pixel-identical C# engine and automatic Multiple-Sprite slicer is included with RelicLoom Full Version (also on the Unity Asset Store, $8.99).'
+    unity: 'The Unity 2022.3 LTS+ Editor Window with the pixel-identical C# engine and automatic Multiple-Sprite slicer is included with RelicLoom Full Version.'
   };
 
   var state = { archetype: 'Sword', preset: 0, seed: 4242, rarity: 'None', size: 32, tint: 0, shadow: true, zoom: 4, bg: 'checker' };
